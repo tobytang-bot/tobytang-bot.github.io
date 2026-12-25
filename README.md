@@ -26,6 +26,12 @@ npm run preview  # serve dist/ (search works here, not in `npm run dev`)
 Frontmatter is validated by `src/content.config.ts`; an unknown topic/project, an invalid `status`,
 or a worklog filename date that differs from `date` fails the build.
 
+### Mermaid 图表
+
+在 Markdown 中使用 ` ```mermaid ` 代码块即可绘制流程图、时序图等。图表在构建时由 `src/markdown/mermaid.mjs` 渲染为内联 SVG，
+页面不加载 Mermaid 脚本，配色跟随站点主题（变量见 `src/styles/prose.css`）。语法错误会使构建失败；`npm run dev` 时错误信息显示在页面中。
+可在图表源码中加 `accTitle: 标题`，为屏幕阅读器提供说明。
+
 The previous Jekyll site is preserved at tag `legacy-jekyll`.
 
 ## 仓库工作记录

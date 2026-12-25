@@ -177,6 +177,42 @@
   }
 }
 
+/* Mermaid diagrams, rendered at build time by src/markdown/mermaid.mjs */
+.diagram {
+  --mermaid-background: var(--code-bg);
+  --mermaid-mainBkg: var(--accent-soft);
+  --mermaid-primaryColor: var(--accent-soft);
+  --mermaid-primaryBorderColor: var(--accent);
+  --mermaid-primaryTextColor: var(--ink);
+  --mermaid-nodeTextColor: var(--ink);
+  --mermaid-textColor: var(--ink);
+  --mermaid-titleColor: var(--ink);
+  --mermaid-lineColor: var(--ink-3);
+  --mermaid-clusterBkg: var(--surface-2);
+  --mermaid-clusterBorder: var(--border);
+  --mermaid-gridColor: var(--border);
+  --mermaid-commitLineColor: var(--ink-3);
+  --mermaid-noteBkgColor: var(--surface-2);
+  --mermaid-noteBorderColor: var(--ink-3);
+  --mermaid-noteTextColor: var(--ink);
+  --mermaid-strokeWidth: 1.25px;
+  --mermaid-dropShadow: none;
+  margin-inline: 0;
+  padding: 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--code-bg);
+}
+
+/* Wide diagrams shrink to fit, but scroll before the text gets too small. */
+.diagram svg {
+  display: block;
+  min-width: calc(var(--diagram-w) * 0.75);
+  height: auto;
+  margin-inline: auto;
+}
+
 /* Tables */
 .prose table {
   display: block;

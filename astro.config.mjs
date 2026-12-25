@@ -1,15 +1,18 @@
 // @ts-check
+import { satteri } from "@astrojs/markdown-satteri";
 import { defineConfig } from "astro/config";
 import resourceZips from "./src/integrations/resource-zips.mjs";
 import sitemap from "./src/integrations/sitemap.mjs";
+import { mermaidCheck, mermaidDiagrams } from "./src/markdown/mermaid.mjs";
 
 export default defineConfig({
   site: "https://tobytang-bot.github.io",
   base: "/",
   trailingSlash: "always",
-  integrations: [sitemap(), resourceZips()],
+  integrations: [mermaidCheck(), sitemap(), resourceZips()],
 
   markdown: {
+    processor: satteri({ mdastPlugins: [mermaidDiagrams] }),
     shikiConfig: {
       // github-dark-default: its comment color meets 4.5:1 on our dark code background.
       themes: { light: "github-light", dark: "github-dark-default" },
