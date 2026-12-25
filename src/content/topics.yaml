@@ -37,6 +37,9 @@
 - id: ai-workflow
   title: AI Workflow
   parent: ai
+- id: codex
+  title: Codex
+  parent: ai
 - id: markdown
   title: Markdown
 - id: astro
